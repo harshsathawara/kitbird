@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS tool_usage (
+  id SERIAL PRIMARY KEY,
+  tool TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS feedback (
+  id SERIAL PRIMARY KEY,
+  email TEXT,
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS done BOOLEAN NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS tool_usage_created_idx ON tool_usage(created_at);

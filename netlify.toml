@@ -1,0 +1,20 @@
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 1) EDIT THIS: replace the address with your Render API address (see step 5 of the guide).
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-API-NAME.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# 2) Everything else falls back to the app (real pre-built pages are served first).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
